@@ -42,6 +42,6 @@ Choose option 6 to view the analysis and charts. The analysis also creates `data
 - `analysis.py` - data cleaning, statistics, insights and charts
 - `generate_data.py` - sample data generator
 - `docs/flowchart_and_dry_run.md` - program flow and a sample dry run
-- `project_report.md` - project report and unit-wise concept mapping
+- `project_report.md` - project report and Python concept mapping
 
 The sample records are fictional and are only for demonstrating the program.
