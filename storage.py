@@ -1,5 +1,6 @@
 import csv
 import os
+from datetime import datetime
 from models import SavingsAccount, CurrentAccount
 
 DATA_DIR = "data"
@@ -18,7 +19,7 @@ def prepare_files():
     if not os.path.exists(TRANSACTIONS_FILE):
         with open(TRANSACTIONS_FILE, "w", newline="", encoding="utf-8") as file:
             writer = csv.writer(file)
-            writer.writerow(["account_no", "name", "type", "amount", "balance"])
+            writer.writerow(["date", "account_no", "name", "type", "amount", "balance"])
 
 
 def load_accounts():
@@ -27,14 +28,8 @@ def load_accounts():
 
     with open(ACCOUNTS_FILE, "r", newline="", encoding="utf-8") as file:
         for row in csv.DictReader(file):
-            if row["account_type"] == "Savings Account":
-                account_class = SavingsAccount
-            else:
-                account_class = CurrentAccount
-
-            accounts.append(
-                account_class(row["account_no"], row["name"], float(row["balance"]))
-            )
+            account_class = SavingsAccount if row["account_type"] == "Savings Account" else CurrentAccount
+            accounts.append(account_class(row["account_no"], row["name"], float(row["balance"])))
 
     return accounts
 
@@ -48,7 +43,7 @@ def save_accounts(accounts):
 
         for account in accounts:
             writer.writerow([
-                account.acc_no,
+                account.account_no,
                 account.name,
                 account.account_type(),
                 f"{account.get_balance():.2f}"
@@ -61,7 +56,8 @@ def add_transaction(account, transaction_type, amount):
     with open(TRANSACTIONS_FILE, "a", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
         writer.writerow([
-            account.acc_no,
+            datetime.now().strftime("%Y-%m-%d"),
+            account.account_no,
             account.name,
             transaction_type,
             f"{amount:.2f}",
