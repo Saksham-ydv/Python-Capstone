@@ -1,36 +1,56 @@
-# Bank Management System
+# Bank Account Simulator
 
-## Introduction
+## 1. Problem Statement
 
-The Bank Management System is a menu-driven Python application for basic banking operations. It supports account creation, deposits, withdrawals, balance enquiry, account listing and transaction analysis.
+The project is a menu-driven Python application for basic banking operations. A user can create a savings or current account, deposit money, withdraw money, check the balance and view transaction analysis. Account and transaction details are stored in CSV files.
 
-## Objectives
+## 2. Objectives
 
-- Create savings and current accounts.
-- Deposit and withdraw money with basic validation.
-- Display account balances and saved accounts.
-- Store account and transaction data in CSV files.
-- Calculate transaction totals and descriptive statistics.
-- Generate bar, pie and histogram charts.
+- Perform basic account operations through a menu.
+- Validate user input and prevent invalid withdrawals.
+- Apply classes, inheritance, encapsulation and polymorphism.
+- Store records in CSV files.
+- Analyse transaction data with Pandas and NumPy.
+- Display three charts and save a short insights summary.
 
-## Main Modules
+## 3. Main Modules
 
-- **main.py:** Displays the menu and handles account operations.
-- **models.py:** Defines Account, SavingsAccount, CurrentAccount and InsufficientBalanceError.
+- **main.py:** Menu, input validation and account operations.
+- **models.py:** Account, SavingsAccount, CurrentAccount and InsufficientBalanceError.
 - **storage.py:** Reads and writes account and transaction CSV files.
-- **analysis.py:** Uses Pandas and NumPy for calculations and Matplotlib for charts.
-- **generate_data.py:** Creates the sample demonstration records.
+- **analysis.py:** Cleans data, calculates statistics, writes insights and creates charts.
+- **generate_data.py:** Creates 30 sample accounts and 60 sample transactions.
 
-## Python Concepts Used
+## 4. Unit-wise Concept Mapping
 
-Classes and objects, encapsulation, inheritance, polymorphism, exception handling, recursion, CSV file handling and modular programming.
+| Unit | Concepts | Where they appear |
+|---|---|---|
+| Unit 1 | while loop, if-elif, break, continue, type casting, f-strings | main.py menu and input validation |
+| Unit 2 | Functions, lists, tuples, sets, dictionaries, recursion, list comprehension, frequency counting, sorting | main.py and analysis.py |
+| Unit 3 | Constructors, encapsulation, inheritance, polymorphism, CSV storage, custom exception, lambda sort key | models.py, storage.py and main.py |
+| Unit 4 | Pandas cleaning/filtering/grouping, NumPy statistics, three Matplotlib charts, insights text file | analysis.py |
 
-## Demonstration
+## 5. Object-Oriented Design
 
-The sample run starts with an opening balance of Rs. 10,000. A deposit of Rs. 500 and a withdrawal of Rs. 3,000 result in a final balance of Rs. 7,500.
+The Account class stores the balance in a private attribute. SavingsAccount and CurrentAccount inherit from Account and override account_type(). InsufficientBalanceError is raised when a withdrawal is greater than the available balance.
 
-The two transaction amounts are Rs. 500 and Rs. 3,000. Their average is Rs. 1,750, maximum is Rs. 3,000, minimum is Rs. 500 and population standard deviation is Rs. 1,250. Total deposits are Rs. 500, total withdrawals are Rs. 3,000 and the net transaction amount is -Rs. 2,500.
+## 6. Data and Analysis
 
-## Conclusion
+The data generator creates 30 fictional accounts and 60 transaction records. The analysis removes duplicate and incomplete records, converts numeric columns, filters invalid amounts and groups transactions by month and type.
 
-The project demonstrates a modular Python application using object-oriented programming, file handling, exception handling and basic data analysis. It is an educational project and not a production banking system.
+NumPy is used to calculate the mean, maximum, minimum and standard deviation. Transactions above the mean-plus-standard-deviation threshold are treated as outliers for this demonstration.
+
+The program creates:
+1. Account balance over time (line chart).
+2. Deposits versus withdrawals per month (bar chart).
+3. Transaction amount distribution with an outlier threshold (histogram).
+
+A summary is written to data/insights.txt.
+
+## 7. Demonstration Example
+
+For the first sample account, the opening balance is Rs. 10,000. A deposit of Rs. 500 changes it to Rs. 10,500. A withdrawal of Rs. 3,000 leaves Rs. 7,500.
+
+## 8. Conclusion
+
+The project brings together Python fundamentals, data structures, functions, object-oriented programming, CSV file handling and basic data analysis in one application. It is a learning project and is not intended for real banking use.
