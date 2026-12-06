@@ -1,50 +1,47 @@
-# Bank Management System
+# Bank Account Simulator
 
-A menu-driven Python project for basic banking operations and transaction analysis.
+A menu-driven Python project for creating bank accounts, making deposits and withdrawals, checking balances and analysing transaction records.
 
 ## Features
 
-- Create savings and current accounts
-- Deposit and withdraw money
-- Check account balance
-- Display all accounts
-- Store account and transaction details in CSV files
-- Calculate transaction totals and statistics
-- Generate bar, pie and histogram charts
+- Savings and current accounts
+- Deposit, withdrawal and balance enquiry
+- Input validation and insufficient-balance handling
+- CSV storage for accounts and transactions
+- Transaction statistics using Pandas and NumPy
+- Balance-over-time, monthly comparison and outlier charts
+- A short transaction insights file
 
-## Requirements
+## Run the project
 
-Python 3 is required. Install the libraries with:
+Install the required libraries:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Run
-
-Start the program from the project folder:
-
-```bash
-python main.py
-```
-
-To load the sample demonstration data shown in the project report, run:
+Create the sample dataset (30 accounts and 60 transactions):
 
 ```bash
 python generate_data.py
 ```
 
-This replaces the current sample CSV records with the demonstration account and transactions.
+Start the program:
 
-## Files
+```bash
+python main.py
+```
 
-- `main.py` - main menu and banking operations
+Choose option 6 to view the analysis and charts. The analysis also creates `data/insights.txt`.
+
+## Project files
+
+- `main.py` - menu and banking operations
 - `models.py` - account classes and custom exception
 - `storage.py` - CSV file handling
-- `analysis.py` - transaction statistics and charts
-- `generate_data.py` - sample data
-- `data/` - account and transaction CSV files
+- `analysis.py` - data cleaning, statistics, insights and charts
+- `generate_data.py` - sample data generator
+- `docs/flowchart_and_dry_run.md` - program flow and a sample dry run
+- `project_report.md` - project report and unit-wise concept mapping
 
-## Python concepts
-
-Classes, objects, encapsulation, inheritance, polymorphism, exception handling, recursion, CSV file handling, Pandas, NumPy and Matplotlib.
+The sample records are fictional and are only for demonstrating the program.
