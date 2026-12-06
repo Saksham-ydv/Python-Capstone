@@ -3,8 +3,8 @@ class InsufficientBalanceError(Exception):
 
 
 class Account:
-    def __init__(self, acc_no, name, balance=0):
-        self.acc_no = str(acc_no)
+    def __init__(self, account_no, name, balance=0):
+        self.account_no = str(account_no)
         self.name = name
         self.__balance = float(balance)
 
