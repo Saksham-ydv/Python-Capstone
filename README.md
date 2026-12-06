@@ -1,6 +1,6 @@
 # Bank Management System
 
-**Developer:** Gautam Singh  
+**Developer:** Saksham Yadav  
 **University:** K.R. Mangalam University  
 **Course:** B.Tech Computer Science Engineering  
 **Language:** Python
