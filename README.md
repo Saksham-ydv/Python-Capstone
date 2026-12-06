@@ -1,4 +1,4 @@
-# Bank Account Simulator
+# Bank Management System
 
 A menu-driven Python project for creating bank accounts, making deposits and withdrawals, checking balances and analysing transaction records.
 
@@ -9,8 +9,8 @@ A menu-driven Python project for creating bank accounts, making deposits and wit
 - Input validation and insufficient-balance handling
 - CSV storage for accounts and transactions
 - Transaction statistics using Pandas and NumPy
-- Balance-over-time, monthly comparison and outlier charts
-- A short transaction insights file
+- Account balance over time, monthly deposit/withdrawal comparison and transaction outlier charts
+- A transaction insights text file
 
 ## Run the project
 
