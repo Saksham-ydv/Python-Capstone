@@ -1,81 +1,141 @@
-# Bank Account Simulator
+# Bank Management System
 
-## 1. Problem Statement
+**Subject:** Programming for Problem Solving using Python  
+**Programme:** B.Tech – Computer Science Engineering  
+**University:** K.R. Mangalam University, Gurugram, Haryana  
+**Programming language:** Python  
+**Libraries:** Pandas, NumPy, Matplotlib and CSV
 
-The project is a menu-driven Python application for basic banking operations. A user can create a savings or current account, deposit money, withdraw money, check the balance and view transaction analysis. Account and transaction details are stored in CSV files.
+## Project Abstract
+
+The Bank Management System is a menu-driven Python application for basic banking operations. It supports savings and current account creation, deposits, withdrawals, balance enquiry, account listing and transaction analysis. Account and transaction records are stored in CSV files. The project uses object-oriented programming and applies Pandas, NumPy and Matplotlib to clean, analyse and visualize sample transaction data. It is an educational project and is not intended for real banking use.
+
+## 1. Introduction and Problem Statement
+
+Keeping track of account balances and transactions manually can be inconvenient. This project demonstrates how a modular Python program can manage sample accounts, validate transactions, save records between runs and provide a summary of transaction activity.
 
 ## 2. Objectives
 
-- Perform basic account operations through a menu.
-- Validate user input and prevent invalid withdrawals.
-- Apply classes, inheritance, encapsulation and polymorphism.
-- Store records in CSV files.
-- Analyse transaction data with Pandas and NumPy.
-- Display three charts and save a short insights summary.
+- Create savings and current accounts.
+- Accept deposits and withdrawals with amount and balance validation.
+- Display account details and current balances.
+- Store account and transaction records in CSV files.
+- Calculate descriptive statistics from transaction data.
+- Display three charts using Matplotlib.
+- Demonstrate Python fundamentals, data structures, functions and object-oriented programming.
 
-## 3. Main Modules
+## 3. Main Features
 
-- **main.py:** Menu, input validation and account operations.
-- **models.py:** Account, SavingsAccount, CurrentAccount and InsufficientBalanceError.
-- **storage.py:** Reads and writes account and transaction CSV files.
-- **analysis.py:** Cleans data, calculates statistics, writes insights and creates charts.
-- **generate_data.py:** Creates 30 sample accounts and 60 sample transactions.
+| Menu option | Description |
+|---|---|
+| Create Account | Creates a savings or current account after validating the details |
+| Deposit Money | Adds a positive amount and records the transaction |
+| Withdraw Money | Checks the amount and available balance before withdrawal |
+| Check Balance | Displays account holder, account type and current balance |
+| Display Accounts | Lists saved accounts, sorted by balance |
+| Analyze Transactions | Cleans transaction records, prints statistics and displays charts |
+| Exit | Closes the application |
 
-## 4. Unit-wise Concept Mapping
+## 4. System Design and Program Flow
 
-| Unit | Concepts | Where they appear |
-|---|---|---|
-| Unit 1 | while loop, if-elif, break, continue, type casting, f-strings | main.py menu and input validation |
-| Unit 2 | Functions, lists, tuples, sets, dictionaries, recursion, list comprehension, frequency counting, sorting | main.py and analysis.py |
-| Unit 3 | Constructors, encapsulation, inheritance, polymorphism, CSV storage, custom exception, lambda sort key | models.py, storage.py and main.py |
-| Unit 4 | Pandas cleaning/filtering/grouping, NumPy statistics, three Matplotlib charts, insights text file | analysis.py |
+The program loads account records from the CSV file and displays a menu. The selected operation is handled using account objects and storage functions. After an operation, the menu appears again until the user selects Exit. The analysis option reads transaction records, prepares the data, calculates statistics, saves an insights file and displays three charts.
 
-## 5. Class Design
+## 5. Module Structure
+
+| File | Responsibility |
+|---|---|
+| main.py | Menu, input validation and banking operations |
+| models.py | Account classes and custom insufficient-balance exception |
+| storage.py | Reading and writing account and transaction CSV files |
+| analysis.py | Data cleaning, statistics, insights and charts |
+| generate_data.py | Creates the sample dataset |
+| data/accounts.csv | Stores 30 sample account records |
+| data/transactions.csv | Stores 60 sample transaction records |
+
+## 6. Class Design
 
 ```text
-                 Account
-       ---------------------------
+                  Account
+       ----------------------------
        account_no, name, __balance
        deposit(), withdraw()
        get_balance(), account_type()
-                 /   \
-                /     \
-     SavingsAccount   CurrentAccount
+                 /       \
+                /         \
+      SavingsAccount   CurrentAccount
        account_type()   account_type()
 
        InsufficientBalanceError
           (custom exception)
 ```
 
-The Account class stores the balance in a private attribute. SavingsAccount and CurrentAccount inherit from Account and override account_type(). InsufficientBalanceError is raised when a withdrawal is greater than the available balance.
+The Account class stores the balance in the private-style attribute `__balance`. SavingsAccount and CurrentAccount inherit from Account and override `account_type()`. A custom InsufficientBalanceError is raised if a withdrawal is greater than the available balance.
 
-## 6. Data and Analysis
+## 7. Python Concepts Used
 
-The data generator creates 30 fictional accounts and 60 transaction records. The analysis removes duplicate and incomplete records, converts numeric columns, filters invalid amounts and groups transactions by month and type.
+- **Classes and objects:** account objects represent individual accounts.
+- **Encapsulation:** the balance is stored in `__balance` and accessed through `get_balance()`.
+- **Inheritance:** savings and current account classes inherit from Account.
+- **Polymorphism:** the subclasses provide their own `account_type()` method.
+- **Exception handling:** ValueError and InsufficientBalanceError handle invalid operations.
+- **Functions and modules:** tasks are divided across separate Python files.
+- **Data structures:** lists, tuples, sets and dictionaries are used in the analysis.
+- **Recursion:** `recursive_sum()` adds the transaction amounts.
+- **Generator:** `amount_generator()` yields transaction amounts one at a time.
+- **Lambda and sorting:** accounts are sorted by balance using a lambda key.
+- **CSV file handling:** account and transaction records are saved in CSV files.
+- **Pandas:** removes duplicate/incomplete rows, converts data types and groups transactions.
+- **NumPy:** calculates mean, maximum, minimum and standard deviation.
+- **Matplotlib:** creates line, bar and histogram charts.
 
-NumPy is used to calculate the mean, maximum, minimum and standard deviation. Transactions above the mean-plus-standard-deviation threshold are treated as outliers for this demonstration.
+## 8. Data Analysis and Results
 
-The program creates:
-1. Account balance over time (line chart).
-2. Deposits versus withdrawals per month (bar chart).
-3. Transaction amount distribution with an outlier threshold (histogram).
+The sample data generator creates 30 fictional accounts and 60 transactions: one deposit and one withdrawal for each account. The analysis removes duplicate and incomplete rows, converts the amount and balance columns to numeric values, removes invalid amounts, parses dates and groups the records by month and transaction type.
 
-A summary is written to data/insights.txt.
+### Results from the included sample dataset
 
-## 7. Demonstration Example
+| Metric | Result |
+|---|---:|
+| Accounts represented in transactions | 30 |
+| Valid transactions analysed | 60 |
+| Total deposits | Rs. 15,995.00 |
+| Total withdrawals | Rs. 8,515.00 |
+| Net transaction amount | Rs. 7,480.00 |
+| Average transaction amount | Rs. 408.50 |
+| Maximum transaction | Rs. 3,000.00 |
+| Minimum transaction | Rs. 54.00 |
+| Standard deviation (NumPy population standard deviation) | Rs. 413.66 |
+| Outlier threshold (mean + standard deviation) | Rs. 822.16 |
+| Transactions above outlier threshold | 6 |
 
-For the first sample account, the opening balance is Rs. 10,000. A deposit of Rs. 500 changes it to Rs. 10,500. A withdrawal of Rs. 3,000 leaves Rs. 7,500.
+The net transaction amount is calculated as total deposits minus total withdrawals. For this sample dataset, deposits exceed withdrawals by Rs. 7,480.
 
-## 8. Screenshots and Results
+### Charts generated by the program
 
-After running the program, add your own screenshots of:
-- The main menu and account creation.
-- Deposit and withdrawal with the final balance of Rs. 7,500 for account 2001.
-- The transaction summary.
-- Each of the three charts.
+1. **Account Balance Over Time:** a line chart of recorded balances ordered by transaction date.
+2. **Deposits vs Withdrawals per Month:** a bar chart comparing monthly totals for the two transaction types.
+3. **Transaction Amounts and Outlier Limit:** a histogram of transaction amounts with the mean-plus-standard-deviation threshold marked.
 
-The charts and summary are generated by choosing option 6. Use screenshots from your own run for the final submitted report.
+The analysis also saves a text summary to `data/insights.txt`.
 
-## 9. Conclusion
+## 9. Demonstration Example
 
-The project brings together Python fundamentals, data structures, functions, object-oriented programming, CSV file handling and basic data analysis in one application. It is a learning project and is not intended for real banking use.
+The first sample account is account number 2001.
+
+| Step | Operation | Balance |
+|---|---|---:|
+| 1 | Opening balance | Rs. 10,000.00 |
+| 2 | Deposit Rs. 500 | Rs. 10,500.00 |
+| 3 | Withdraw Rs. 3,000 | Rs. 7,500.00 |
+
+This two-transaction example is a demonstration of one account. It is separate from the full sample dataset of 60 transactions used by the analysis option.
+
+## 10. Testing and Validation
+
+The program includes checks for invalid menu choices, empty or duplicate account numbers, empty names, invalid or negative opening balances, non-positive deposits/withdrawals, unknown account numbers and withdrawals greater than the available balance. The included sample data can be regenerated by running `python generate_data.py`.
+
+For submission evidence, run the program locally and capture screenshots of the menu, account operations, transaction summary and charts. Screenshots should show the current version of the program.
+
+## 11. Conclusion and Future Scope
+
+The project combines Python fundamentals, data structures, functions, object-oriented programming, exception handling, CSV file handling and basic data analysis in one application. Possible future improvements include user authentication, database integration, account statements, automated backups and a graphical interface. Real banking systems require security, auditing and regulatory controls beyond the scope of this educational project.
