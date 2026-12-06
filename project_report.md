@@ -1,44 +1,36 @@
-# Bank Management System - Project Report
+# Bank Management System
 
 ## Introduction
 
-The Bank Management System is a menu-based Python program. It helps a user perform basic banking operations and keeps account and transaction records in CSV files.
+The Bank Management System is a menu-driven Python application for basic banking operations. It supports account creation, deposits, withdrawals, balance enquiry, account listing and transaction analysis.
 
 ## Objectives
 
-- Create and manage savings and current accounts.
-- Deposit and withdraw money.
-- Check balances and view account details.
-- Store transaction records for later use.
-- Summarise transaction data and display charts.
+- Create savings and current accounts.
+- Deposit and withdraw money with basic validation.
+- Display account balances and saved accounts.
+- Store account and transaction data in CSV files.
+- Calculate transaction totals and descriptive statistics.
+- Generate bar, pie and histogram charts.
 
-## Modules
+## Main Modules
 
-**main.py:** Displays the menu and handles user choices.
+- **main.py:** Displays the menu and handles account operations.
+- **models.py:** Defines Account, SavingsAccount, CurrentAccount and InsufficientBalanceError.
+- **storage.py:** Reads and writes account and transaction CSV files.
+- **analysis.py:** Uses Pandas and NumPy for calculations and Matplotlib for charts.
+- **generate_data.py:** Creates the sample demonstration records.
 
-**models.py:** Defines the account classes. SavingsAccount and CurrentAccount inherit common operations from Account.
+## Python Concepts Used
 
-**storage.py:** Creates the data files and reads or saves account and transaction records.
+Classes and objects, encapsulation, inheritance, polymorphism, exception handling, recursion, CSV file handling and modular programming.
 
-**analysis.py:** Uses Pandas and NumPy to calculate transaction statistics and Matplotlib to display charts.
+## Demonstration
 
-**generate_data.py:** Adds a small sample dataset for testing.
+The sample run starts with an opening balance of Rs. 10,000. A deposit of Rs. 500 and a withdrawal of Rs. 3,000 result in a final balance of Rs. 7,500.
 
-## How it works
-
-When the program starts, it loads account details from the CSV file. The user selects an operation from the menu. After a deposit or withdrawal, the updated balance is saved and a transaction row is added to the transaction file. The analysis option reads these records and calculates totals and averages.
-
-## Concepts used
-
-- Functions and modules
-- Conditional statements and loops
-- Classes, objects and inheritance
-- Exception handling
-- CSV file handling
-- Pandas and NumPy
-- Matplotlib charts
-- Recursion for adding transaction amounts
+The two transaction amounts are Rs. 500 and Rs. 3,000. Their average is Rs. 1,750, maximum is Rs. 3,000, minimum is Rs. 500 and population standard deviation is Rs. 1,250. Total deposits are Rs. 500, total withdrawals are Rs. 3,000 and the net transaction amount is -Rs. 2,500.
 
 ## Conclusion
 
-This project brings together basic Python programming, object-oriented programming, file handling and data analysis in one application. It can be extended with features such as login, account statements and interest calculation.
+The project demonstrates a modular Python application using object-oriented programming, file handling, exception handling and basic data analysis. It is an educational project and not a production banking system.
