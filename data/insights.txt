@@ -1,0 +1,4 @@
+Bank Account Simulator - Sample Data
+Sample accounts: 30
+Sample transactions: 60
+The analysis option recalculates this file from the CSV data.
