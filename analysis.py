@@ -1,141 +1,170 @@
 import os
-import numpy as np
 import pandas as pd
+import numpy as np
 import matplotlib.pyplot as plt
 
-INSIGHTS_FILE = os.path.join("data", "insights.txt")
+from storage import read_transactions
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
-def recursive_sum(values):
-    if len(values) == 0:
+def recursive_sum(numbers):
+
+    if len(numbers) == 0:
         return 0
-    return values[0] + recursive_sum(values[1:])
+
+    return numbers[0] + recursive_sum(numbers[1:])
 
 
-def amount_generator(values):
-    for value in values:
-        yield value
+def analyze_data():
 
+    try:
+        file = read_transactions()
 
-def prepare_data(transactions):
-    data = pd.DataFrame(transactions)
-    if data.empty:
-        return data
+        if file is None:
+            print("No transaction data found!")
+            return
 
-    data = data.drop_duplicates()
-    data = data.dropna(subset=["date", "account_no", "type", "amount", "balance"])
-    data["amount"] = pd.to_numeric(data["amount"], errors="coerce")
-    data["balance"] = pd.to_numeric(data["balance"], errors="coerce")
-    data = data.dropna(subset=["amount", "balance"])
-    data = data[data["amount"] > 0]
-    data["date"] = pd.to_datetime(data["date"], errors="coerce")
-    data = data.dropna(subset=["date"])
-    data["month"] = data["date"].dt.to_period("M").astype(str)
-    return data
+        df = pd.read_csv(file)
 
+        if df.empty:
+            print("Transaction file is empty!")
+            return
 
-def show_summary(transactions):
-    data = prepare_data(transactions)
-    if data.empty:
-        print("No valid transaction records found.")
-        return
+        df.drop_duplicates(inplace=True)
+        df.dropna(inplace=True)
 
-    # Lists, tuples, sets and dictionaries are used for the report data.
-    amounts = data["amount"].tolist()
-    transaction_types = tuple(data["type"].unique())
-    account_numbers = set(data["account_no"].tolist())
-    grouped = data.groupby("type")["amount"].sum().to_dict()
-    type_frequency = {kind: sum(1 for value in data["type"] if value == kind)
-                      for kind in transaction_types}
-    large_transactions = [amount for amount in amounts if amount >= np.mean(amounts)]
+        if df.empty:
+            print("No valid transaction records!")
+            return
 
-    # A generator supplies values one at a time to the recursive calculation.
-    generated_amounts = list(amount_generator(amounts))
-    deposits = grouped.get("Deposit", 0)
-    withdrawals = grouped.get("Withdrawal", 0)
-    average = np.mean(amounts)
-    maximum = np.max(amounts)
-    minimum = np.min(amounts)
-    standard_deviation = np.std(amounts)
-    net_amount = deposits - withdrawals
-    outlier_limit = average + standard_deviation
-    outliers = data[data["amount"] > outlier_limit]
+        deposits = df[df["Type"] == "Deposit"]
+        withdrawals = df[df["Type"] == "Withdrawal"]
 
-    print("\nTransaction Summary")
-    print(f"Total accounts in transaction file: {len(account_numbers)}")
-    print(f"Transaction types: {transaction_types}")
-    print(f"Transaction frequency: {type_frequency}")
-    print(f"Average amount: Rs. {average:.2f}")
-    print(f"Maximum amount: Rs. {maximum:.2f}")
-    print(f"Minimum amount: Rs. {minimum:.2f}")
-    print(f"Standard deviation: Rs. {standard_deviation:.2f}")
-    print(f"Total deposits: Rs. {deposits:.2f}")
-    print(f"Total withdrawals: Rs. {withdrawals:.2f}")
-    print(f"Number of transactions: {len(data)}")
-    print(f"Net transaction amount: Rs. {net_amount:.2f}")
-    print(f"Recursive sum: Rs. {recursive_sum(generated_amounts):.2f}")
-    print(f"Transactions at or above average: {len(large_transactions)}")
-    print(f"Outlier transactions: {len(outliers)}")
+        grouped = df.groupby("Type")["Amount"].sum()
 
-    monthly = data.groupby(["month", "type"])["amount"].sum()
-    insights = [
-        "Bank Account Simulator - Transaction Insights",
-        f"Valid transactions analysed: {len(data)}",
-        f"Accounts represented: {len(account_numbers)}",
-        f"Total deposits: Rs. {deposits:.2f}",
-        f"Total withdrawals: Rs. {withdrawals:.2f}",
-        f"Net transaction amount: Rs. {net_amount:.2f}",
-        f"Average transaction: Rs. {average:.2f}",
-        f"Highest transaction: Rs. {maximum:.2f}",
-        f"Lowest transaction: Rs. {minimum:.2f}",
-        f"Outlier threshold (mean + standard deviation): Rs. {outlier_limit:.2f}",
-        f"Outlier records: {len(outliers)}",
-        f"Monthly groups analysed: {len(monthly)}"
-    ]
-    os.makedirs("data", exist_ok=True)
-    with open(INSIGHTS_FILE, "w", encoding="utf-8") as file:
-        file.write("\n".join(insights) + "\n")
-    print(f"Insights saved to {INSIGHTS_FILE}")
+        amounts = np.array(df["Amount"])
 
+        print("\nTransaction Summary:")
+        print(grouped)
 
-def create_charts(transactions):
-    data = prepare_data(transactions)
-    if data.empty:
-        print("No valid data available for charts.")
-        return
+        print("Average:", np.mean(amounts))
+        print("Maximum:", np.max(amounts))
+        print("Minimum:", np.min(amounts))
+        print("Standard Deviation:", np.std(amounts))
 
-    # Chart 1: balance movement over time.
-    balance_data = data.sort_values("date")
-    plt.figure()
-    plt.plot(balance_data["date"], balance_data["balance"], marker="o")
-    plt.title("Account Balance Over Time")
-    plt.xlabel("Date")
-    plt.ylabel("Balance (Rs.)")
-    plt.xticks(rotation=30)
+        print("Total Deposits:",
+              recursive_sum(deposits["Amount"].tolist()))
+
+        print("Total Withdrawals:",
+              recursive_sum(withdrawals["Amount"].tolist()))
+
+        print("Total Transactions:", len(df))
+
+        print("Net Transaction Amount:",
+              deposits["Amount"].sum() -
+              withdrawals["Amount"].sum())
+
+        # Bar chart
+        grouped.plot(kind="bar", title="Transaction Summary")
+        plt.ylabel("Amount")
+        plt.tight_layout()
+        plt.savefig(os.path.join(BASE_DIR, "transaction_bar.png"))
+        plt.show()
+        plt.close()
+
+        # Pie chart
+        grouped.plot(kind="pie", autopct="%1.1f%%",
+                     title="Transaction Distribution")
+        plt.ylabel("")
+        plt.tight_layout()
+        plt.savefig(os.path.join(BASE_DIR, "transaction_pie.png"))
+        plt.show()
+        plt.close()
+
+        # Histogram
+        plt.hist(amounts, bins=10)
+        plt.title("Transaction Amount Distribution")
+        plt.xlabel("Amount")
+        plt.ylabel("Frequency")
+        plt.tight_layout()
+        plt.savefig(os.path.join(BASE_DIR, "transaction_histogram.png"))
+        plt.show()
+        plt.close()
+
+        # Save insights
+        with open(os.path.join(BASE_DIR, "insights.txt"), "w") as f:
+            f.write("BANKING ANALYSIS REPORT\n")
+            f.write(str(grouped))
+            f.write("\nAverage Transaction: ")
+            f.write(str(np.mean(amounts)))
+
+        print("Analysis completed!")
+
+    except (ValueError, KeyError, OSError) as e:
+        print("Analysis error:", e)
+
+def analyze_sample_data():
+
+    file = os.path.join(BASE_DIR, "data", "sample_transactions.csv")
+
+    df = pd.read_csv(file)
+
+    print("\n===== SAMPLE DATA ANALYSIS =====")
+
+    grouped = df.groupby("Type")["Amount"].sum()
+
+    amounts = np.array(df["Amount"])
+
+    print("\nTransaction Summary:")
+    print(grouped)
+
+    print("\nTotal Records:", len(df))
+    print("Average:", np.mean(amounts))
+    print("Maximum:", np.max(amounts))
+    print("Minimum:", np.min(amounts))
+    print("Standard Deviation:", np.std(amounts))
+
+    print("Total Deposits:",
+          df[df["Type"] == "Deposit"]["Amount"].sum())
+
+    print("Total Withdrawals:",
+          df[df["Type"] == "Withdrawal"]["Amount"].sum())
+
+    # Sample bar chart
+    grouped.plot(kind="bar", title="Sample Transaction Summary")
+    plt.ylabel("Amount")
     plt.tight_layout()
-    plt.show()
+    plt.savefig(os.path.join(BASE_DIR, "sample_transaction_bar.png"))
+    plt.close()
 
-    # Chart 2: deposits and withdrawals grouped by month.
-    monthly = data[data["type"].isin(["Deposit", "Withdrawal"])]
-    monthly_totals = monthly.pivot_table(index="month", columns="type", values="amount",
-                                         aggfunc="sum", fill_value=0)
-    plt.figure()
-    monthly_totals.plot(kind="bar", ax=plt.gca())
-    plt.title("Deposits vs Withdrawals per Month")
-    plt.xlabel("Month")
-    plt.ylabel("Amount (Rs.)")
+    # Sample pie chart
+    grouped.plot(kind="pie", autopct="%1.1f%%",
+                 title="Sample Transaction Distribution")
+    plt.ylabel("")
     plt.tight_layout()
-    plt.show()
+    plt.savefig(os.path.join(BASE_DIR, "sample_transaction_pie.png"))
+    plt.close()
 
-    # Chart 3: transaction amounts and NumPy outlier limit.
-    amounts = data["amount"].to_numpy()
-    limit = np.mean(amounts) + np.std(amounts)
-    plt.figure()
+    # Sample histogram
     plt.hist(amounts, bins=10)
-    plt.axvline(limit, linestyle="--", label="Outlier limit")
-    plt.title("Transaction Amounts and Outlier Limit")
-    plt.xlabel("Amount (Rs.)")
+    plt.title("Sample Transaction Amount Distribution")
+    plt.xlabel("Amount")
     plt.ylabel("Frequency")
-    plt.legend()
     plt.tight_layout()
-    plt.show()
+    plt.savefig(os.path.join(BASE_DIR, "sample_transaction_histogram.png"))
+    plt.close()
+    # Save sample insights
+    with open(os.path.join(BASE_DIR, "sample_insights.txt"), "w") as f:
+
+        f.write("BANK MANAGEMENT SYSTEM - SAMPLE ANALYSIS\n\n")
+
+        f.write("Total Records: " + str(len(df)) + "\n")
+        f.write("Total Deposits: " + str(df[df["Type"] == "Deposit"]["Amount"].sum()) + "\n")
+        f.write("Total Withdrawals: " + str(df[df["Type"] == "Withdrawal"]["Amount"].sum()) + "\n")
+        f.write("Average Transaction: " + str(np.mean(amounts)) + "\n")
+        f.write("Maximum Transaction: " + str(np.max(amounts)) + "\n")
+        f.write("Minimum Transaction: " + str(np.min(amounts)) + "\n")
+
+    print("Sample insights saved!")
+    print("\nSample analysis completed!")
+        

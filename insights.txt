@@ -1,0 +1,6 @@
+BANKING ANALYSIS REPORT
+Type
+Deposit       2000.0
+Withdrawal    4000.0
+Name: Amount, dtype: float64
+Average Transaction: 1500.0

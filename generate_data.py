@@ -1,62 +1,46 @@
 import csv
+import random
 import os
 
-os.makedirs("data", exist_ok=True)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.join(BASE_DIR, "data")
+OUTPUT_FILE = os.path.join(DATA_DIR, "sample_transactions.csv")
 
-names = [
-    "zishan", "Aarav", "Riya", "Kabir", "Anaya", "Vivaan", "Meera", "Arjun",
-    "Ishita", "Reyansh", "Diya", "Aditya", "Sara", "Krish", "Myra", "Dev",
-    "Aanya", "Rohan", "Kiara", "Yash", "Nisha", "Rahul", "Tara", "Aman",
-    "Ira", "Kunal", "Pihu", "Manav", "Sana", "Dhruv"
-]
+names = ["Gautam", "Rahul", "Aman", "Priya", "Neha"]
 
-accounts = []
-transactions = []
+os.makedirs(DATA_DIR, exist_ok=True)
 
-for index, name in enumerate(names):
-    account_no = str(2001 + index)
-    account_type = "Savings Account" if index % 2 == 0 else "Current Account"
+with open(OUTPUT_FILE, "w", newline="") as f:
 
-    if index == 0:
-        opening_balance = 10000.0
-        deposit = 500.0
-        withdrawal = 3000.0
-    else:
-        opening_balance = float(3000 + index * 100)
-        deposit = float(200 + (index * 37) % 800)
-        withdrawal = float(50 + (index * 19) % 300)
+    writer = csv.writer(f)
 
-    after_deposit = opening_balance + deposit
-    final_balance = after_deposit - withdrawal
-    accounts.append([account_no, name, account_type, f"{final_balance:.2f}"])
-
-    month_one = index % 6 + 1
-    month_two = month_one + 1 if month_one < 12 else 1
-    deposit_date = f"2026-{month_one:02d}-{(index % 20) + 1:02d}"
-    withdrawal_date = f"2026-{month_two:02d}-{(index % 20) + 5:02d}"
-
-    transactions.append([
-        deposit_date, account_no, name, "Deposit",
-        f"{deposit:.2f}", f"{after_deposit:.2f}"
-    ])
-    transactions.append([
-        withdrawal_date, account_no, name, "Withdrawal",
-        f"{withdrawal:.2f}", f"{final_balance:.2f}"
+    writer.writerow([
+        "Account",
+        "Name",
+        "Type",
+        "Amount",
+        "Balance"
     ])
 
-with open("data/accounts.csv", "w", newline="", encoding="utf-8") as file:
-    writer = csv.writer(file)
-    writer.writerow(["account_no", "name", "account_type", "balance"])
-    writer.writerows(accounts)
+    for i in range(100):
 
-with open("data/transactions.csv", "w", newline="", encoding="utf-8") as file:
-    writer = csv.writer(file)
-    writer.writerow(["date", "account_no", "name", "type", "amount", "balance"])
-    writer.writerows(transactions)
+        account = 1001 + (i % 10)
+        name = random.choice(names)
 
-with open("data/sample_transactions.csv", "w", newline="", encoding="utf-8") as file:
-    writer = csv.writer(file)
-    writer.writerow(["date", "account_no", "name", "type", "amount", "balance"])
-    writer.writerows(transactions)
+        transaction = random.choice(
+            ["Deposit", "Withdrawal"]
+        )
 
-print(f"Created {len(accounts)} sample accounts and {len(transactions)} transactions.")
+        amount = random.randint(500, 10000)
+        balance = random.randint(1000, 50000)
+
+        writer.writerow([
+            account,
+            name,
+            transaction,
+            amount,
+            balance
+        ])
+
+print("100 sample records generated successfully!")
+print("File:", OUTPUT_FILE)

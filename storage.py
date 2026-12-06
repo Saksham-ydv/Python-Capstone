@@ -1,72 +1,76 @@
 import csv
 import os
-from datetime import datetime
-from models import SavingsAccount, CurrentAccount
 
-DATA_DIR = "data"
-ACCOUNTS_FILE = os.path.join(DATA_DIR, "accounts.csv")
-TRANSACTIONS_FILE = os.path.join(DATA_DIR, "transactions.csv")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
+DATA_DIR = os.path.join(BASE_DIR, "data")
 
-def prepare_files():
+TRANSACTION_FILE = os.path.join(DATA_DIR, "transactions.csv")
+ACCOUNT_FILE = os.path.join(DATA_DIR, "accounts.csv")
+
+# Save transaction history
+def save_transaction(acc_no, name, transaction, amount, balance):
+
     os.makedirs(DATA_DIR, exist_ok=True)
 
-    if not os.path.exists(ACCOUNTS_FILE):
-        with open(ACCOUNTS_FILE, "w", newline="", encoding="utf-8") as file:
-            writer = csv.writer(file)
-            writer.writerow(["account_no", "name", "account_type", "balance"])
+    file_exists = os.path.exists(TRANSACTION_FILE)
 
-    if not os.path.exists(TRANSACTIONS_FILE):
-        with open(TRANSACTIONS_FILE, "w", newline="", encoding="utf-8") as file:
-            writer = csv.writer(file)
-            writer.writerow(["date", "account_no", "name", "type", "amount", "balance"])
+    with open(TRANSACTION_FILE, "a", newline="") as f:
+        writer = csv.writer(f)
 
-
-def load_accounts():
-    prepare_files()
-    accounts = []
-
-    with open(ACCOUNTS_FILE, "r", newline="", encoding="utf-8") as file:
-        for row in csv.DictReader(file):
-            account_class = SavingsAccount if row["account_type"] == "Savings Account" else CurrentAccount
-            accounts.append(account_class(row["account_no"], row["name"], float(row["balance"])))
-
-    return accounts
-
-
-def save_accounts(accounts):
-    prepare_files()
-
-    with open(ACCOUNTS_FILE, "w", newline="", encoding="utf-8") as file:
-        writer = csv.writer(file)
-        writer.writerow(["account_no", "name", "account_type", "balance"])
-
-        for account in accounts:
+        if not file_exists:
             writer.writerow([
-                account.account_no,
-                account.name,
-                account.account_type(),
-                f"{account.get_balance():.2f}"
+                "Account", "Name", "Type", "Amount", "Balance"
             ])
 
-
-def add_transaction(account, transaction_type, amount):
-    prepare_files()
-
-    with open(TRANSACTIONS_FILE, "a", newline="", encoding="utf-8") as file:
-        writer = csv.writer(file)
         writer.writerow([
-            datetime.now().strftime("%Y-%m-%d"),
-            account.account_no,
-            account.name,
-            transaction_type,
-            f"{amount:.2f}",
-            f"{account.get_balance():.2f}"
+            acc_no, name, transaction, amount, balance
         ])
 
 
-def load_transactions():
-    prepare_files()
+# Save or update account details
+def save_account(acc_no, name, account_type, balance):
 
-    with open(TRANSACTIONS_FILE, "r", newline="", encoding="utf-8") as file:
-        return list(csv.DictReader(file))
+    os.makedirs(DATA_DIR, exist_ok=True)
+
+    accounts = {}
+
+    if os.path.exists(ACCOUNT_FILE):
+        with open(ACCOUNT_FILE, "r", newline="") as f:
+            reader = csv.DictReader(f)
+
+            for row in reader:
+                accounts[row["Account"]] = row
+
+    accounts[str(acc_no)] = {
+        "Account": str(acc_no),
+        "Name": name,
+        "Type": account_type,
+        "Balance": str(balance)
+    }
+
+    with open(ACCOUNT_FILE, "w", newline="") as f:
+        fields = ["Account", "Name", "Type", "Balance"]
+
+        writer = csv.DictWriter(f, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(accounts.values())
+
+
+# Load saved accounts
+def load_accounts():
+
+    if not os.path.exists(ACCOUNT_FILE):
+        return []
+
+    with open(ACCOUNT_FILE, "r", newline="") as f:
+        reader = csv.DictReader(f)
+        return list(reader)
+
+
+def read_transactions():
+
+    if not os.path.exists(TRANSACTION_FILE):
+        return None
+
+    return TRANSACTION_FILE
