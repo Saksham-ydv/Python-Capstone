@@ -1,6 +1,6 @@
 date,account_no,name,type,amount,balance
-2026-01-01,2001,Zishan,Deposit,500.00,10500.00
-2026-02-05,2001,Zishan,Withdrawal,3000.00,7500.00
+2026-01-01,2001,zishan,Deposit,500.00,10500.00
+2026-02-05,2001,zishan,Withdrawal,3000.00,7500.00
 2026-02-02,2002,Aarav,Deposit,237.00,3337.00
 2026-03-06,2002,Aarav,Withdrawal,69.00,3268.00
 2026-03-03,2003,Riya,Deposit,274.00,3474.00
