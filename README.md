@@ -1,53 +1,50 @@
 # Bank Management System
 
-This is a Python project for managing basic bank accounts and transactions. It uses classes, CSV files and simple data analysis.
+A menu-driven Python project for basic banking operations and transaction analysis.
 
 ## Features
 
 - Create savings and current accounts
 - Deposit and withdraw money
 - Check account balance
-- View all accounts
-- Save account details and transactions in CSV files
-- View transaction totals and basic statistics
-- Display bar, pie and histogram charts
+- Display all accounts
+- Store account and transaction details in CSV files
+- Calculate transaction totals and statistics
+- Generate bar, pie and histogram charts
 
 ## Requirements
 
-Python 3. Install the required libraries with:
+Python 3 is required. Install the libraries with:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Run the project
+## Run
 
-Open a terminal in the project folder and run:
+Start the program from the project folder:
 
 ```bash
 python main.py
 ```
 
-The program creates the `data` folder and CSV files automatically if they do not exist.
-
-To restore the included sample accounts and transactions, run:
+To load the sample demonstration data shown in the project report, run:
 
 ```bash
 python generate_data.py
 ```
 
-Note: running the sample-data script replaces the current CSV data.
+This replaces the current sample CSV records with the demonstration account and transactions.
 
-## Project files
+## Files
 
-- `main.py` - menu and main program
-- `models.py` - account classes and balance operations
-- `storage.py` - reading and writing CSV files
-- `analysis.py` - transaction summary and charts
-- `generate_data.py` - creates sample data
-- `data/` - account and transaction records
-- `project_report.md` - short project report
+- `main.py` - main menu and banking operations
+- `models.py` - account classes and custom exception
+- `storage.py` - CSV file handling
+- `analysis.py` - transaction statistics and charts
+- `generate_data.py` - sample data
+- `data/` - account and transaction CSV files
 
-## Concepts used
+## Python concepts
 
-Python functions, loops, conditional statements, exception handling, classes, inheritance, CSV file handling, Pandas, NumPy and Matplotlib.
+Classes, objects, encapsulation, inheritance, polymorphism, exception handling, recursion, CSV file handling, Pandas, NumPy and Matplotlib.
