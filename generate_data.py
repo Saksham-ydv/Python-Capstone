@@ -4,7 +4,7 @@ import os
 os.makedirs("data", exist_ok=True)
 
 names = [
-    "Zishan", "Aarav", "Riya", "Kabir", "Anaya", "Vivaan", "Meera", "Arjun",
+    "zishan", "Aarav", "Riya", "Kabir", "Anaya", "Vivaan", "Meera", "Arjun",
     "Ishita", "Reyansh", "Diya", "Aditya", "Sara", "Krish", "Myra", "Dev",
     "Aanya", "Rohan", "Kiara", "Yash", "Nisha", "Rahul", "Tara", "Aman",
     "Ira", "Kunal", "Pihu", "Manav", "Sana", "Dhruv"
