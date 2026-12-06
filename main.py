@@ -14,8 +14,7 @@ def main():
     accounts = load_accounts()
 
     while True:
-        print("\n===== BANK MANAGEMENT SYSTEM =====")
-        print("===== by coder (saksham) =====")
+        print("\n===== BANK ACCOUNT SIMULATOR =====")
         print("1. Create Account")
         print("2. Deposit Money")
         print("3. Withdraw Money")
@@ -24,9 +23,13 @@ def main():
         print("6. Analyze Transactions")
         print("7. Exit")
 
-        choice = input("Enter your choice: ").strip()
+        try:
+            choice = int(input("Enter your choice: "))
+        except ValueError:
+            print("Please enter a number from 1 to 7.")
+            continue
 
-        if choice == "1":
+        if choice == 1:
             account_no = input("Enter account number: ").strip()
             if not account_no or find_account(accounts, account_no):
                 print("Invalid or already existing account number.")
@@ -60,9 +63,9 @@ def main():
 
             accounts.append(account)
             save_accounts(accounts)
-            print("Account created successfully!")
+            print(f"Account created. Current balance: Rs. {account.get_balance():.2f}")
 
-        elif choice in ("2", "3"):
+        elif choice in (2, 3):
             account_no = input("Enter account number: ").strip()
             account = find_account(accounts, account_no)
 
@@ -71,8 +74,10 @@ def main():
                 continue
 
             try:
-                amount = float(input("Enter deposit amount: " if choice == "2" else "Enter withdrawal amount: "))
-                if choice == "2":
+                prompt = "Enter deposit amount: " if choice == 2 else "Enter withdrawal amount: "
+                amount = float(input(prompt))
+
+                if choice == 2:
                     account.deposit(amount)
                     transaction_type = "Deposit"
                 else:
@@ -81,13 +86,11 @@ def main():
 
                 save_accounts(accounts)
                 add_transaction(account, transaction_type, amount)
-                print("Deposit successful" if choice == "2" else "Withdrawal successful")
-            except ValueError as error:
-                print(error)
-            except InsufficientBalanceError as error:
+                print(f"{transaction_type} successful. Balance: Rs. {account.get_balance():.2f}")
+            except (ValueError, InsufficientBalanceError) as error:
                 print(error)
 
-        elif choice == "4":
+        elif choice == 4:
             account_no = input("Enter account number: ").strip()
             account = find_account(accounts, account_no)
 
@@ -98,19 +101,23 @@ def main():
             else:
                 print("Account not found.")
 
-        elif choice == "5":
+        elif choice == 5:
             if not accounts:
                 print("No accounts found.")
-            for account in accounts:
-                print(account.account_no, account.name, account.account_type(), account.get_balance())
+                continue
 
-        elif choice == "6":
+            # lambda is used to sort accounts by their current balance.
+            sorted_accounts = sorted(accounts, key=lambda item: item.get_balance(), reverse=True)
+            for account in sorted_accounts:
+                print(f"{account.account_no} | {account.name} | {account.account_type()} | Rs. {account.get_balance():.2f}")
+
+        elif choice == 6:
             transactions = load_transactions()
             show_summary(transactions)
             create_charts(transactions)
 
-        elif choice == "7":
-            print("Thank you for using Bank Management System.")
+        elif choice == 7:
+            print("Thank you for using Bank Account Simulator.")
             break
 
         else:
