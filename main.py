@@ -14,7 +14,7 @@ def main():
     accounts = load_accounts()
 
     while True:
-        print("\n===== BANK ACCOUNT SIMULATOR =====")
+        print("\n===== BANK MANAGEMENT SYSTEM =====")
         print("1. Create Account")
         print("2. Deposit Money")
         print("3. Withdraw Money")
@@ -117,7 +117,7 @@ def main():
             create_charts(transactions)
 
         elif choice == 7:
-            print("Thank you for using Bank Account Simulator.")
+            print("Thank you for using Bank Management System.")
             break
 
         else:
