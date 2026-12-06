@@ -2,87 +2,107 @@ from models import SavingsAccount, CurrentAccount, InsufficientBalanceError
 from storage import load_accounts, save_accounts, add_transaction, load_transactions
 from analysis import show_summary, create_charts
 
-def get_amount():
-    try:
-        amount = float(input("Enter amount: ₹"))
-        if amount <= 0:
-            print("Amount must be greater than zero.")
-            return None
-        return amount
-    except ValueError:
-        print("Please enter a valid number.")
-        return None
+
+def find_account(accounts, account_no):
+    for account in accounts:
+        if account.account_no == account_no:
+            return account
+    return None
+
 
 def main():
     accounts = load_accounts()
+
     while True:
         print("\n===== BANK MANAGEMENT SYSTEM =====")
-        print("1. Create account")
-        print("2. Deposit money")
-        print("3. Withdraw money")
-        print("4. Check balance")
-        print("5. Show all accounts")
-        print("6. Transaction analysis")
+        print("===== by coder (saksham) =====")
+        print("1. Create Account")
+        print("2. Deposit Money")
+        print("3. Withdraw Money")
+        print("4. Check Balance")
+        print("5. Display Accounts")
+        print("6. Analyze Transactions")
         print("7. Exit")
 
-        choice = input("Choose an option: ").strip()
+        choice = input("Enter your choice: ").strip()
 
         if choice == "1":
-            name = input("Account holder name: ").strip()
+            account_no = input("Enter account number: ").strip()
+            if not account_no or find_account(accounts, account_no):
+                print("Invalid or already existing account number.")
+                continue
+
+            name = input("Enter account holder name: ").strip()
             if not name:
                 print("Name cannot be empty.")
                 continue
-            account_type = input("Account type (savings/current): ").strip().lower()
-            account_no = str(max([int(a.account_no) for a in accounts], default=1000) + 1)
-            if account_type == "savings":
-                account = SavingsAccount(account_no, name)
-            elif account_type == "current":
-                account = CurrentAccount(account_no, name)
-            else:
-                print("Choose savings or current.")
+
+            try:
+                opening_balance = float(input("Enter opening balance: "))
+                if opening_balance < 0:
+                    print("Opening balance cannot be negative.")
+                    continue
+            except ValueError:
+                print("Please enter a valid balance.")
                 continue
+
+            print("1. Savings Account")
+            print("2. Current Account")
+            account_type = input("Choose account type: ").strip()
+
+            if account_type == "1":
+                account = SavingsAccount(account_no, name, opening_balance)
+            elif account_type == "2":
+                account = CurrentAccount(account_no, name, opening_balance)
+            else:
+                print("Invalid account type.")
+                continue
+
             accounts.append(account)
             save_accounts(accounts)
-            print(f"Account created. Your account number is {account_no}")
+            print("Account created successfully!")
 
         elif choice in ("2", "3"):
             account_no = input("Enter account number: ").strip()
-            account = next((a for a in accounts if a.account_no == account_no), None)
+            account = find_account(accounts, account_no)
+
             if account is None:
                 print("Account not found.")
                 continue
-            amount = get_amount()
-            if amount is None:
-                continue
+
             try:
+                amount = float(input("Enter deposit amount: " if choice == "2" else "Enter withdrawal amount: "))
                 if choice == "2":
                     account.deposit(amount)
                     transaction_type = "Deposit"
                 else:
                     account.withdraw(amount)
                     transaction_type = "Withdrawal"
+
                 save_accounts(accounts)
-                add_transaction(account_no, transaction_type, amount)
-                print("Transaction completed.")
-                print(f"Available balance: ₹{account.balance:.2f}")
+                add_transaction(account, transaction_type, amount)
+                print("Deposit successful" if choice == "2" else "Withdrawal successful")
+            except ValueError as error:
+                print(error)
             except InsufficientBalanceError as error:
                 print(error)
 
         elif choice == "4":
             account_no = input("Enter account number: ").strip()
-            account = next((a for a in accounts if a.account_no == account_no), None)
+            account = find_account(accounts, account_no)
+
             if account:
-                print(f"Account holder: {account.name}")
-                print(f"Account type: {account.account_type}")
-                print(f"Balance: ₹{account.balance:.2f}")
+                print(f"Name: {account.name}")
+                print(f"Account Type: {account.account_type()}")
+                print(f"Balance: Rs. {account.get_balance():.2f}")
             else:
                 print("Account not found.")
 
         elif choice == "5":
             if not accounts:
-                print("No accounts have been created yet.")
+                print("No accounts found.")
             for account in accounts:
-                print(f"{account.account_no} | {account.name} | {account.account_type} | ₹{account.balance:.2f}")
+                print(account.account_no, account.name, account.account_type(), account.get_balance())
 
         elif choice == "6":
             transactions = load_transactions()
@@ -90,10 +110,12 @@ def main():
             create_charts(transactions)
 
         elif choice == "7":
-            print("Thank you for using the bank system.")
+            print("Thank you for using Bank Management System.")
             break
+
         else:
-            print("Invalid option. Please try again.")
+            print("Invalid choice. Please try again.")
+
 
 if __name__ == "__main__":
     main()
